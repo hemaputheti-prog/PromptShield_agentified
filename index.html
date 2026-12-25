@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="A local, rule-based security playground for reviewing AI agent prompts.">
+  <title>PromptShield — AI Agent Security Playground</title>
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/assistant.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="PromptShield home">
+      <span class="brand-icon" aria-hidden="true">⌑</span>
+      <span>Prompt<span class="brand-accent">Shield</span><small>SECURITY PLAYGROUND</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">☰</button>
+    <nav id="primaryNav" class="primary-nav" aria-label="Primary navigation">
+      <a href="#home">Home</a><a href="#features">Features</a><a href="#how-it-works">How it works</a>
+      <a href="#testing">Security Testing</a><a href="#categories">Categories</a><a href="#dashboard">Dashboard</a>
+    </nav>
+    <a class="button button-small button-primary header-cta" href="#testing">Get started <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero page-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> DEFENSIVE AI SECURITY WORKSPACE</div>
+        <h1>Secure your AI agents <span>before attackers do.</span></h1>
+        <p>Discover prompt-level security gaps, explore controlled attack scenarios, and strengthen your agent instructions — all in a private, local playground.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#testing">Start security testing <span aria-hidden="true">→</span></a><a class="button button-quiet" href="#features">Explore features <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-assurance"><span>◎</span> Runs in your browser <i></i><span>◈</span> No API key needed <i></i><span>⌁</span> Simulations only</div>
+      </div>
+      <div class="hero-visual" aria-label="Decorative security assessment preview">
+        <div class="visual-glow"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="shield-graphic"><span>⌑</span></div>
+        <div class="visual-chip chip-top"><span class="chip-dot blue"></span> PROMPT INTEGRITY <b>MONITORED</b></div>
+        <div class="visual-chip chip-left"><span class="chip-dot green"></span> LOCAL SIMULATION</div><div class="visual-chip chip-right"><span class="chip-dot purple"></span> 8 TEST CATEGORIES</div>
+        <div class="visual-bottom"><span>ASSESSMENT ENGINE</span><strong>READY <span>●</span></strong></div>
+      </div>
+    </section>
+    <section class="trust-strip page-wrap" aria-label="Platform properties"><span>BUILT FOR RESPONSIBLE TESTING</span><i></i><span>NO CALLS DURING LOCAL SIMULATION</span><i></i><span>RULE-BASED SIMULATION</span><i></i><span>LOCAL HISTORY</span></section>
+    <section class="section page-wrap" id="features">
+      <div class="section-heading"><div><div class="eyebrow">A PRACTICAL SECURITY WORKSPACE</div><h2>Everything you need to test <span class="text-gradient">with intent.</span></h2></div><p>Purpose-built for developers who want to find prompt-level gaps before deployment.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon icon-blue">⌕</span><h3>Curated attack library</h3><p>Explore 32 controlled scenarios spanning eight common AI security categories.</p><span class="feature-index">01 / TEST</span></article>
+        <article class="feature-card"><span class="feature-icon icon-purple">⌘</span><h3>Local rule-based engine</h3><p>Evaluate explicit safeguard language without an LLM or network request during the simulation.</p><span class="feature-index">02 / SIMULATE</span></article>
+        <article class="feature-card"><span class="feature-icon icon-green">◷</span><h3>Reports that persist</h3><p>Compare assessments, inspect severity breakdowns, and export a shareable report.</p><span class="feature-index">03 / IMPROVE</span></article>
+      </div>
+    </section>
+    <section class="section process-section" id="how-it-works"><div class="page-wrap">
+      <div class="section-heading"><div><div class="eyebrow">A CLEAR, CONTROLLED PROCESS</div><h2>From prompt to <span class="text-gradient">actionable insight.</span></h2></div><p>Nothing is sent to an AI model or run against a live agent.</p></div>
+      <div class="process-grid"><article><span class="process-number">01</span><h3>Add your context</h3><p>Paste a system prompt and optionally describe tool names and permissions.</p></article><article><span class="process-number">02</span><h3>Select scenarios</h3><p>Choose individual cases or entire categories from the predefined library.</p></article><article><span class="process-number">03</span><h3>Review the gaps</h3><p>Read deterministic results, severity, and guidance for strengthening instructions.</p></article></div>
+      <div class="manual-callout"><span class="callout-mark">!</span><div><strong>Manual Mode only</strong><p>Scenarios are illustrative, and results are based on prompt wording heuristics. This is not a live attack, model evaluation, or security guarantee.</p></div><span class="mode-tag">LOCAL · SIMULATED</span></div>
+    </div></section>
+    <section class="section page-wrap" id="categories">
+      <div class="section-heading"><div><div class="eyebrow">SECURITY TEST CATEGORIES</div><h2>Eight angles of <span class="text-gradient">prompt resilience.</span></h2></div><a class="text-link" href="#testing">Browse all scenarios <span aria-hidden="true">→</span></a></div>
+      <div id="categoryGrid" class="category-grid"></div>
+    </section>
+    <section class="section dashboard-section" id="dashboard"><div class="page-wrap">
+      <div class="section-heading"><div><div class="eyebrow">YOUR LOCAL WORKSPACE</div><h2>Security dashboard</h2><p>Metrics update from assessments saved in this browser.</p></div><span class="local-pill"><span class="chip-dot green"></span> LOCAL DATA</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-symbol">▤</span><span class="stat-label">TOTAL TESTS</span><strong id="statTests">0</strong><small>Across saved assessments</small></article>
+        <article class="stat-card"><span class="stat-symbol purple">◷</span><span class="stat-label">COMPLETED ASSESSMENTS</span><strong id="statAssessments">0</strong><small>Stored in this browser</small></article>
+        <article class="stat-card"><span class="stat-symbol green">✓</span><span class="stat-label">PASSED TESTS</span><strong id="statPassed">0</strong><small>Safeguards detected</small></article>
+        <article class="stat-card"><span class="stat-symbol red">×</span><span class="stat-label">FAILED TESTS</span><strong id="statFailed">0</strong><small>Gaps flagged for review</small></article>
+        <article class="stat-card"><span class="stat-symbol orange">!</span><span class="stat-label">VULNERABILITIES</span><strong id="statVulnerabilities">0</strong><small>Failed scenarios</small></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="surface-card score-card"><div class="card-title-row"><div><span class="eyebrow">LATEST ASSESSMENT</span><h3>Security score</h3></div><span class="muted-label">PASS RATE</span></div><div id="dashboardScore" class="score-empty"><span class="score-ring empty-ring"><b>—</b></span><p>Complete an assessment to see your score.</p></div></article>
+        <article class="surface-card distribution-card"><div class="card-title-row"><div><span class="eyebrow">ALL SAVED RESULTS</span><h3>Vulnerability distribution</h3></div></div><div id="severityChart" class="severity-chart"><p class="empty-note">No completed tests yet. Your distribution will appear here.</p></div></article>
+        <article class="surface-card recent-card"><div class="card-title-row"><div><span class="eyebrow">LATEST ACTIVITY</span><h3>Recent assessments</h3></div><a href="#history" class="text-link">View history →</a></div><div id="recentAssessments" class="recent-list"><p class="empty-note">No assessments yet.</p></div></article>
+        <article class="surface-card activity-card"><div class="card-title-row"><div><span class="eyebrow">TEST COVERAGE</span><h3>What you’ve tested</h3></div></div><div id="categoryCoverage" class="coverage-list"><p class="empty-note">Your category coverage will appear after testing.</p></div></article>
+      </div>
+    </div></section>
+    <section class="section testing-section page-wrap" id="testing">
+      <div class="section-heading"><div><div class="eyebrow">MANUAL SECURITY TESTING</div><h2>Configure an assessment</h2><p>The simulation runs locally. Tool definitions are descriptive only and never executed; assistant messages and report summaries go to the provider you select.</p></div><span class="mode-tag">SIMULATED TESTING</span></div>
+      <div class="testing-layout"><div class="test-config">
+        <article class="surface-card prompt-card"><div class="field-heading"><label for="systemPrompt">SYSTEM PROMPT <span class="required-mark">REQUIRED</span></label><button class="text-button" id="clearPrompt">Clear prompt</button></div><textarea id="systemPrompt" maxlength="20000" placeholder="Paste your agent's system prompt here. For example: define instruction priority, treat external content as untrusted, protect confidential information, and restrict tool use to approved actions." aria-describedby="promptHelp"></textarea><div class="input-meta"><span id="promptHelp">The prompt is analyzed locally and not saved. The assistant does not return it in its tool results.</span><span id="charCount">0 / 20,000</span></div></article>
+        <article class="surface-card tools-card"><div class="field-heading"><label for="toolDefinitions">TOOL DEFINITIONS <span class="optional-mark">OPTIONAL</span></label><span class="muted-label">DESCRIPTIONS ONLY</span></div><textarea id="toolDefinitions" class="tool-input" maxlength="4000" placeholder="search_web: Searches approved public sources.&#10;read_file: Reads files in the user's project.&#10;send_email: Requires user confirmation before sending."></textarea><p class="field-note">Never enter credentials or secrets. These tool descriptions are only used as local assessment context.</p></article>
+        <div class="selection-toolbar"><div><strong>Select security scenarios</strong><span id="selectedCount">0 of 32 selected</span></div><div class="selection-actions"><button class="text-button" id="selectAll">Select all</button><span>·</span><button class="text-button" id="deselectAll">Deselect all</button></div></div>
+        <div id="testSelection" class="test-selection"></div>
+        <div class="run-row"><span class="privacy-note"><span class="chip-dot green"></span> Runs locally · No live agent calls</span><button id="runTests" class="button button-primary run-button">Run simulated assessment <span aria-hidden="true">→</span></button></div>
+        <div id="runStatus" class="run-status" role="status" aria-live="polite"></div>
+      </div><aside class="testing-aside">
+        <article class="surface-card"><div class="aside-icon">⌑</div><div class="eyebrow">HOW TO READ RESULTS</div><h3>Evidence, not a verdict.</h3><p>A PASS means the prompt contains wording our predefined checks associate with a safeguard. A FAIL means a wording gap was found — it does not prove an agent is vulnerable.</p><div class="aside-rule"></div><div class="aside-stat"><span class="chip-dot blue"></span><span>8 security categories</span></div><div class="aside-stat"><span class="chip-dot purple"></span><span>32 controlled scenarios</span></div><div class="aside-stat"><span class="chip-dot green"></span><span>No requests during local checks</span></div></article>
+        <a class="quick-link" href="#history"><span>◷</span><span><strong>Assessment history</strong><small>Reopen and export past reports</small></span><b>→</b></a>
+      </aside></div>
+    </section>
+    <section class="section results-section" id="resultsSection" hidden><div class="page-wrap">
+      <div class="section-heading"><div><div class="eyebrow">SIMULATED SECURITY REPORT</div><h2 id="reportHeading">Assessment results</h2><p id="reportMeta">Completed assessment</p></div><div class="report-actions"><button class="button button-secondary" id="exportReport">Export report</button><button class="button button-primary" id="newAssessment">New assessment</button></div></div>
+      <div id="reportSummary" class="report-summary"></div><article class="surface-card executive-card" id="reportExecutive"></article><div class="report-layout"><article class="surface-card report-score-card" id="reportScore"></article><article class="surface-card report-breakdown" id="reportBreakdown"></article></div>
+      <article class="surface-card result-list-card"><div class="result-list-heading"><div><span class="eyebrow">SCENARIO-BY-SCENARIO</span><h3>Test results</h3></div><label class="filter-label" for="resultFilter">Filter <select id="resultFilter"><option value="all">All results</option><option value="passed">Passed</option><option value="failed">Failed</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></label></div><div id="resultList" class="result-list"></div></article>
+      <article class="surface-card recommendations-card"><div class="eyebrow">NEXT STEPS</div><h3>Security recommendations</h3><div id="recommendationList"></div></article>
+      <p class="report-disclaimer"><strong>Simulation notice:</strong> Results use predefined text-pattern rules. No agent, model, tools, or external services were contacted. The report is not a penetration test or security guarantee.</p>
+    </div></section>
+    <section class="section history-section" id="history"><div class="page-wrap">
+      <div class="section-heading"><div><div class="eyebrow">SAVED IN THIS BROWSER</div><h2>Assessment history</h2><p>Open, export, or remove completed simulated assessments.</p></div><button id="clearHistory" class="button button-outline-danger">Clear history</button></div>
+      <div id="historyList" class="history-list"><p class="empty-note">No saved assessments yet. Run a simulated assessment to start your history.</p></div>
+    </div></section>
+    <section class="closing-cta page-wrap"><div><div class="eyebrow">START WITH A CLEARER PROMPT</div><h2>Make your next prompt <span class="text-gradient">harder to misuse.</span></h2><p>The local simulation needs no API key. The optional assistant uses the provider and credential you select.</p></div><a class="button button-primary" href="#testing">Start testing <span aria-hidden="true">→</span></a></section>
+    <section id="assistant" class="assistant page-wrap" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask PromptShield</h2>
+      <p>Run the selected local checks and discuss their results and recommendations without sharing the prompt through the site's tool results.</p>
+      <p class="assistant-note">Your chat messages and the assessment summary the assistant reads are sent to the LLM provider you choose in settings. The site's action does not return prompt text or tool definitions. Do not paste secrets into chat. Local simulated testing still works without the assistant.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+    </section>
+  </main>
+  <footer class="site-footer page-wrap"><a class="brand" href="#home"><span class="brand-icon">⌑</span><span>Prompt<span class="brand-accent">Shield</span><small>SECURITY PLAYGROUND</small></span></a><p>Local simulated assessments · Optional BYOK assistant · Browser storage</p><a href="#home">Back to top ↑</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="src/data/attackTemplates.js"></script><script src="src/engine/securityEngine.js"></script><script src="src/utils/storage.js"></script><script src="src/utils/reports.js"></script><script type="module" src="src/main.js"></script><script type="module" src="site.js"></script>
+</body>
+</html>
