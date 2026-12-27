@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "promptshield",
+      "front_man": "promptshield_assistant",
+      "aliases": [
+        "promptshield",
+        "promptshield_assistant"
+      ],
+      "url": "promptshield"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
